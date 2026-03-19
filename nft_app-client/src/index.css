@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-red: #ff3e3e;
+  --color-brand-green: #00ff88;
+  --color-brand-black: #080808;
+  --color-brand-gray: #1a1a1a;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Outfit', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-brand-black);
+    color: #e5e7eb;
+    font-family: var(--font-sans);
+    margin: 0;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+
+@layer utilities {
+  .pro-panel {
+    background: #0f0f0f;
+    border: 1px solid #222;
+    box-shadow: none;
+  }
+
+  .text-highlight-red {
+    color: var(--color-brand-red);
+  }
+
+  .text-highlight-green {
+    color: var(--color-brand-green);
+  }
+  
+  .pro-input {
+    background: #111;
+    border: 1px solid #333;
+    transition: all 0.2s ease;
+    color: white;
+  }
+  
+  .pro-input:focus {
+    border-color: var(--color-brand-red);
+    outline: none;
+    background: #151515;
+  }
+
+  .btn-action-red {
+    background: var(--color-brand-red);
+    color: black;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-action-red:hover:not(:disabled) {
+    background: white;
+    transform: translateY(-1px);
+  }
+  
+  .btn-action-green {
+    background: var(--color-brand-green);
+    color: black;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: all 0.2s ease;
+  }
+
+  .status-dot-green {
+    background-color: var(--color-brand-green);
+    box-shadow: 0 0 10px var(--color-brand-green);
+  }
+
+  @keyframes fade-in {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.4s ease-out forwards;
+  }
+}
